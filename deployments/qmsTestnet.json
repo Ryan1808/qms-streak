@@ -1,0 +1,11 @@
+{
+  "network": "QMS Testnet",
+  "chainId": 19480,
+  "address": "0xEECa5f0bcF6Fc1A3b676Fcb5bA7c8006b45468A1",
+  "owner": "0x29431B4FAeE63881B4eaB6663D35585dEa20C8C6",
+  "deployer": "0xA96a76e736B6D63F21873a941ECbff28BFF3fbbd",
+  "txHash": "0x847c133e285b8aafb91ed1e70435354158f022c396b104bc61e34fb85969dd3c",
+  "block": 81004,
+  "deployedAt": "2026-12-09T15:03:57.227Z",
+  "explorer": "https://testnet.qmsscan.io/address/0xEECa5f0bcF6Fc1A3b676Fcb5bA7c8006b45468A1"
+}
