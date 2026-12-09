@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>QMS Streak — daily on-chain check-in on QMS Testnet</title>
+  <meta name="description" content="Check in once a day on QMS Testnet, build your streak, earn 7- and 30-day badges and climb the leaderboard." />
+  <meta name="theme-color" content="#0b0f1a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff8a3d' d='M34 4c3 10-4 15-4 22 0 4 3 7 6 7 5 0 8-5 7-11 7 6 11 14 11 22 0 12-10 16-22 16S10 56 10 44c0-14 14-22 24-40z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand">
+      <svg class="flame" viewBox="0 0 64 64" aria-hidden="true"><path d="M34 4c3 10-4 15-4 22 0 4 3 7 6 7 5 0 8-5 7-11 7 6 11 14 11 22 0 12-10 16-22 16S10 56 10 44c0-14 14-22 24-40z"/></svg>
+      <span>QMS Streak</span>
+    </div>
+    <button id="connectBtn" class="btn ghost">Connect wallet</button>
+  </header>
+
+  <main>
+    <section class="hero card">
+      <p class="eyebrow">QMS Testnet · Chain 19480</p>
+      <h1>Show up once a day.<br /><span class="grad">Keep the flame alive.</span></h1>
+      <p class="sub">One free on-chain check-in per UTC day. Miss a day and your streak resets. Earn the 7-day and 30-day badges and climb the leaderboard.</p>
+
+      <div id="networkWarn" class="notice hidden">
+        <span>You're on the wrong network.</span>
+        <button id="addChainBtn" class="btn small">Switch to QMS Testnet</button>
+      </div>
+      <div id="noWallet" class="notice hidden">
+        <span>No wallet found. On your phone, open this page inside the MetaMask app browser.</span>
+        <a id="mmDeepLink" class="btn small" href="#">Open in MetaMask</a>
+      </div>
+      <div id="notDeployed" class="notice hidden"><span>Contract is being deployed — check back soon.</span></div>
+
+      <button id="checkInBtn" class="btn primary big" disabled>
+        <span id="checkInLabel">Connect to check in</span>
+      </button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div class="countdown">
+        <span class="muted">Next check-in window opens in</span>
+        <strong id="countdown">--:--:--</strong>
+        <span class="muted small">(00:00 UTC · 07:00 WIB)</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card stat">
+        <span class="label">Current streak</span>
+        <strong id="myStreak">–</strong>
+        <span class="unit">days</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Longest streak</span>
+        <strong id="myLongest">–</strong>
+        <span class="unit">days</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Check-ins</span>
+        <strong id="myTotal">–</strong>
+        <span class="unit">days</span>
+      </div>
+    </section>
+
+    <section class="card badges">
+      <h2>Badges</h2>
+      <div class="badge-row">
+        <div id="badge7" class="badge locked">
+          <span class="medal">7</span>
+          <div><strong>Week Warrior</strong><span class="muted small">7-day streak</span></div>
+        </div>
+        <div id="badge30" class="badge locked">
+          <span class="medal">30</span>
+          <div><strong>Unbreakable</strong><span class="muted small">30-day streak</span></div>
+        </div>
+      </div>
+      <div class="progress"><div id="progressBar" class="bar" style="width:0%"></div></div>
+      <p id="progressText" class="muted small">Check in to start your streak.</p>
+    </section>
+
+    <section class="grid two">
+      <div class="card stat">
+        <span class="label">Builders checked in</span>
+        <strong id="gUsers">–</strong>
+        <span class="unit">wallets</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Total check-ins</span>
+        <strong id="gCheckins">–</strong>
+        <span class="unit">all time</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <h2>Leaderboard</h2>
+        <span class="muted small">Top 20 · live streak</span>
+      </div>
+      <ol id="leaderboard" class="board"><li class="muted">Loading…</li></ol>
+    </section>
+
+    <section class="card help">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><button id="addChainBtn2" class="link">Add QMS Testnet</button> to MetaMask.</li>
+        <li>Get free test QMS from the <a id="faucetLink" href="https://faucet.testnet.qms.finance" target="_blank" rel="noopener">faucet</a> (a check-in costs a tiny bit of gas).</li>
+        <li>Press <strong>Check in</strong> once per UTC day. That's it.</li>
+      </ol>
+      <p class="muted small">No fees, no deposits, no tokens of value — the contract only records your activity. Testnet only.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a id="contractLink" href="#" target="_blank" rel="noopener">Contract</a> ·
+    <a id="repoLink" href="https://github.com/Ryan1808/qms-streak" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://testnet.qmsscan.io" target="_blank" rel="noopener">Explorer</a> ·
+    <a href="https://faucet.testnet.qms.finance" target="_blank" rel="noopener">Faucet</a>
+    <p class="muted small">Built on QMS Testnet · post-quantum, EVM compatible</p>
+  </footer>
+
+  <script src="ethers.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="abi.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
