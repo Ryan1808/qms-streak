@@ -1,0 +1,16 @@
+{
+  "name": "qms-streak",
+  "version": "1.0.0",
+  "description": "Daily on-chain check-in streaks on QMS Testnet",
+  "license": "MIT",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy": "node scripts/deploy.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "3.0.5",
+    "ethers": "6.11.1",
+    "hardhat": "2.26.3"
+  }
+}
